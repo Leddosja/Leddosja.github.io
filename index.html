@@ -1,340 +1,504 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
-<head>
-  <meta charset="UTF-8">
-  <title>Edis Hodja | Portfolio</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Edis Hodja | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-<body>
+  <body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <span class="logo">Portfolio</span>
+        <div class="nav-links">
+          <a href="#">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
 
-<!-- ===== NAVBAR ===== -->
-<nav class="navbar">
-  <div class="nav-container">
-    <span class="logo">Portfolio</span>
-    <div class="nav-links">
-      <a href="#">Home</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-</nav>
+    <!-- ===== HERO ===== -->
+    <header>
+      <img src="img/profile.jpg" alt="Profile" class="profile-img" />
+      <h1>Edis Hodja</h1>
+      <p id="typing-text"></p>
+    </header>
 
-<!-- ===== HERO ===== -->
-<header>
-  <img src="img/profile.jpg" alt="Profile" class="profile-img">
-  <h1>Edis Hodja</h1>
-  <p id="typing-text"></p>
-</header>
+    <div class="container main-container">
+      <div class="vertical">
+        <div class="card big about-highlight">
+          <h2>👤 About Me</h2>
 
-<div class="container main-container">
-  <div class="vertical">
+          <div class="about-text">
+            <p>
+              I am a Computer Science student at the University of Padua with a
+              strong interest in software development and modern technologies.
+              Through my academic path and hands-on experience, I have developed
+              practical skills in web and mobile application development,
+              working with APIs, databases, and real-world systems.
+            </p>
 
-    <div class="card big about-highlight">
-      <h2>👤 About Me</h2>
-    
-      <div class="about-text">
-        <p>
-          I am a Computer Science student at the University of Padua with a strong interest in software development and modern technologies.
-          Through my academic path and hands-on experience, I have developed practical skills in web and mobile application development,
-          working with APIs, databases, and real-world systems.
-        </p>
-    
-        <p>
-          I enjoy building clean and efficient solutions, focusing on both functionality and user experience.
-          My background includes experience with multiple programming languages and technologies, as well as a solid foundation in algorithms,
-          networking, and software design.
-        </p>
-    
-        <p>
-          I am a motivated and curious learner, always looking to improve my skills and take on new challenges.
-          My goal is to grow as a developer and contribute to meaningful and innovative projects.
-        </p>
+            <p>
+              I enjoy building clean and efficient solutions, focusing on both
+              functionality and user experience. My background includes
+              experience with multiple programming languages and technologies,
+              as well as a solid foundation in algorithms, networking, and
+              software design.
+            </p>
+
+            <p>
+              I am a motivated and curious learner, always looking to improve my
+              skills and take on new challenges. My goal is to grow as a
+              developer and contribute to meaningful and innovative projects.
+            </p>
+          </div>
+        </div>
+
+        <div class="card" id="projects">
+          <h2>💼 Projects</h2>
+          <p>Some of my projects</p>
+
+          <div class="projects-grid">
+            <!-- PROJECT 1 -->
+            <div class="project-card">
+              <div class="project-content">
+                <div class="project-header">
+                  <h3>Shipping Management System - C & PostgreSQL</h3>
+
+                  <a
+                    href="https://github.com/Leddosja/Shipping-management-system"
+                    target="_blank"
+                    class="github-btn"
+                  >
+                    <svg
+                      height="18"
+                      width="18"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38
+                  0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+                  -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
+                  .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+                  0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12
+                  0 0 .67-.21 2.2.82a7.66 7.66 0 012-.27c.68 0 1.36.09 2 .27
+                  1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
+                  .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95
+                  .29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2
+                  0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"
+                      />
+                    </svg>
+                    View on GitHub
+                  </a>
+                </div>
+
+                <p>
+                  C-based application for handling shipping data with direct
+                  PostgreSQL database interaction.
+                </p>
+
+                <div class="project-tags">
+                  <span>C</span>
+                  <span>SQL</span>
+                  <span>PostgreSQL</span>
+                  <span>VS Code</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROJECT 2 -->
+            <div class="project-card">
+              <div class="project-content">
+                <div class="project-header">
+                  <h3>AWS DynamoDB - Environment Monitor</h3>
+
+                  <a
+                    href="https://github.com/Leddosja/AWS-dynamoDB-environment-monitor"
+                    target="_blank"
+                    class="github-btn"
+                  >
+                    <svg
+                      height="18"
+                      width="18"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38
+                  0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+                  -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
+                  .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+                  0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12
+                  0 0 .67-.21 2.2.82a7.66 7.66 0 012-.27c.68 0 1.36.09 2 .27
+                  1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
+                  .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95
+                  .29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2
+                  0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"
+                      />
+                    </svg>
+                    View on GitHub
+                  </a>
+                </div>
+
+                <p>
+                  C# application for environmental data monitoring using AWS
+                  DynamoDB.
+                </p>
+
+                <div class="project-tags">
+                  <span>C#</span>
+                  <span>NoSQL DynamoDB</span>
+                  <span>.NET</span>
+                  <span>AWS SDK</span>
+                  <span>Visual Studio</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROJECT 3 -->
+            <div class="project-card">
+              <div class="project-content">
+                <div class="project-header">
+                  <h3>PHP Web App for managing Rome's metro system</h3>
+
+                  <a
+                    href="https://github.com/Leddosja/Metro-management-PHP"
+                    target="_blank"
+                    class="github-btn"
+                  >
+                    <svg
+                      height="18"
+                      width="18"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38
+                  0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+                  -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
+                  .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+                  0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12
+                  0 0 .67-.21 2.2.82a7.66 7.66 0 012-.27c.68 0 1.36.09 2 .27
+                  1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
+                  .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95
+                  .29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2
+                  0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"
+                      />
+                    </svg>
+                    View on GitHub
+                  </a>
+                </div>
+
+                <p>Metro management web app built with PHP and MySQL</p>
+
+                <div class="project-tags">
+                  <span>PHP</span>
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>MySQL Workbench</span>
+                  <span>VS Code</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROJECT 4 -->
+            <div class="project-card">
+              <div class="project-content">
+                <div class="project-header">
+                  <h3>Spazio3D - iOS App Dev</h3>
+
+                  <a
+                    href="https://github.com/Leddosja/Spazio3D"
+                    target="_blank"
+                    class="github-btn"
+                  >
+                    <svg
+                      height="18"
+                      width="18"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38
+                  0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+                  -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
+                  .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+                  0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12
+                  0 0 .67-.21 2.2.82a7.66 7.66 0 012-.27c.68 0 1.36.09 2 .27
+                  1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
+                  .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95
+                  .29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2
+                  0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"
+                      />
+                    </svg>
+                    View on GitHub
+                  </a>
+                </div>
+
+                <p>
+                  iOS app replicating a CAD-CAM system with QR code integration.
+                </p>
+
+                <div class="project-tags">
+                  <span>Swift</span>
+                  <span>SwiftUI</span>
+                  <span>Xcode</span>
+                  <span>Alamofire</span>
+                  <span>API</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROJECT 5 -->
+            <div class="project-card">
+              <div class="project-content">
+                <div class="project-header">
+                  <h3>MVP - EN 18031 Compliance Verification</h3>
+
+                  <a
+                    href="https://github.com/CoderiusGroup/MVP"
+                    target="_blank"
+                    class="github-btn"
+                  >
+                    <svg
+                      height="18"
+                      width="18"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38
+                  0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+                  -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
+                  .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+                  0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12
+                  0 0 .67-.21 2.2.82a7.66 7.66 0 012-.27c.68 0 1.36.09 2 .27
+                  1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
+                  .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95
+                  .29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2
+                  0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"
+                      />
+                    </svg>
+                    View on GitHub
+                  </a>
+                </div>
+
+                <p>
+                  Official Coderius project MVP for automated EN 18031
+                  compliance verification using a React frontend and Python
+                  backend.
+                </p>
+
+                <div class="project-tags">
+                  <span>React</span>
+                  <span>TypeScript</span>
+                  <span>Python</span>
+                  <span>Flask</span>
+                  <span>Docker</span>
+                  <span>Software Eng.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card hidden" id="certifications">
+          <h2>📜 Certifications</h2>
+          <p>
+            <a href="/docs/CCNA_certificate.pdf" target="_blank">
+              CCNA: Introduction to Networks
+            </a>
+          </p>
+        </div>
+
+        <div class="card" id="skills">
+          <h2>🧠 Skills</h2>
+          <p>My technical stack</p>
+
+          <div class="skills-grid">
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=c" /><span>C</span>
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=cpp" /><span>C++</span>
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=js" /><span
+                >JavaScript</span
+              >
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=html" /><span>HTML</span>
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=css" /><span>CSS</span>
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=cs" /><span>C#</span>
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=swift" /><span
+                >Swift</span
+              >
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=androidstudio" /><span
+                >Android Studio</span
+              >
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=mysql" /><span
+                >MySQL</span
+              >
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=php" /><span>PHP</span>
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=git" /><span>Git</span>
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=github" /><span
+                >GitHub</span
+              >
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=mongodb" /><span
+                >MongoDB</span
+              >
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=cassandra" /><span
+                >Cassandra</span
+              >
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=postgres" /><span
+                >PostgreSQL</span
+              >
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=visualstudio" /><span
+                >Visual Studio</span
+              >
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=docker" /><span
+                >Docker</span
+              >
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=vscode" /><span
+                >VS Code</span
+              >
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=aws" /><span>AWS</span>
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=net" /><span>.NET</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card hidden" id="contact">
+          <h2>📫 Contact</h2>
+          <p>Email: edishodja@icloud.com</p>
+          <p>
+            <a href="https://github.com/Leddosja" target="_blank"
+              >GitHub Profile →</a
+            >
+          </p>
+        </div>
       </div>
     </div>
 
-    <div class="card" id="projects">
-      <h2>💼 Projects</h2>
-      <p>Some of my projects</p>
-    
-      <div class="projects-grid">
-    
-        <!-- PROJECT 1 -->
-        <div class="project-card">
-          <div class="project-content">
-            <div class="project-header">
-              <h3>Shipping Management System - C & PostgreSQL</h3>
+    <footer>© 2026 Edis Hodja — Portfolio</footer>
 
-              <a href="https://github.com/Leddosja/Shipping-management-system" target="_blank" class="github-btn">
-                <svg height="18" width="18" viewBox="0 0 16 16" fill="currentColor">
-                  <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38
-                  0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
-                  -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
-                  .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
-                  0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12
-                  0 0 .67-.21 2.2.82a7.66 7.66 0 012-.27c.68 0 1.36.09 2 .27
-                  1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
-                  .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95
-                  .29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2
-                  0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                </svg>
-                View on GitHub
-              </a>
-            </div>
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => {
+                entry.target.classList.add("show");
+              }, index * 120);
+            } else {
+              entry.target.classList.remove("show");
+            }
+          });
+        },
+        {
+          threshold: 0.2,
+        },
+      );
 
-            <p>C-based application for handling shipping data with direct PostgreSQL database interaction.</p>
+      document.querySelectorAll(".card").forEach((el) => observer.observe(el));
+    </script>
 
-            <div class="project-tags">
-              <span>C</span>
-              <span>SQL</span>
-              <span>PostgreSQL</span>
-              <span>VS Code</span>
-            </div>
-          </div>
-        </div>
-    
-        <!-- PROJECT 2 -->
-        <div class="project-card">
-          <div class="project-content">
-            <div class="project-header">
-              <h3>AWS DynamoDB - Environment Monitor</h3>
+    <script>
+      function toggleSkills() {
+        const popup = document.getElementById("skillsPopup");
+        const arrow = document.getElementById("skillsArrow");
 
-              <a href="https://github.com/Leddosja/AWS-dynamoDB-environment-monitor" target="_blank" class="github-btn">
-                <svg height="18" width="18" viewBox="0 0 16 16" fill="currentColor">
-                  <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38
-                  0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
-                  -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
-                  .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
-                  0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12
-                  0 0 .67-.21 2.2.82a7.66 7.66 0 012-.27c.68 0 1.36.09 2 .27
-                  1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
-                  .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95
-                  .29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2
-                  0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                </svg>
-                View on GitHub
-              </a>
-            </div>
-
-            <p>C# application for environmental data monitoring using AWS DynamoDB.</p>
-
-            <div class="project-tags">
-              <span>C#</span>
-              <span>NoSQL DynamoDB</span>
-              <span>.NET</span>
-              <span>AWS SDK</span>
-              <span>Visual Studio</span>
-            </div>
-          </div>
-        </div>
-
-
-        <!-- PROJECT 3 -->
-        <div class="project-card">
-          <div class="project-content">
-            <div class="project-header">
-              <h3>PHP Web App for managing Rome's metro system</h3>
-
-              <a href="https://github.com/Leddosja/Metro-management-PHP" target="_blank" class="github-btn">
-                <svg height="18" width="18" viewBox="0 0 16 16" fill="currentColor">
-                  <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38
-                  0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
-                  -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
-                  .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
-                  0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12
-                  0 0 .67-.21 2.2.82a7.66 7.66 0 012-.27c.68 0 1.36.09 2 .27
-                  1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
-                  .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95
-                  .29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2
-                  0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                </svg>
-                View on GitHub
-              </a>
-            </div>
-
-            <p>Metro management web app built with PHP and MySQL</p>
-
-            <div class="project-tags">
-              <span>PHP</span>
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>MySQL Workbench</span>
-              <span>VS Code</span>
-            </div>
-          </div>
-        </div>
-
-
-        <!-- PROJECT 4 -->
-        <div class="project-card">
-          <div class="project-content">
-            <div class="project-header">
-              <h3>Spazio3D - iOS App Dev</h3>
-        
-              <a href="https://github.com/Leddosja/Spazio3D" target="_blank" class="github-btn">
-                <svg height="18" width="18" viewBox="0 0 16 16" fill="currentColor">
-                  <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38
-                  0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
-                  -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
-                  .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
-                  0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12
-                  0 0 .67-.21 2.2.82a7.66 7.66 0 012-.27c.68 0 1.36.09 2 .27
-                  1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
-                  .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95
-                  .29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2
-                  0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                </svg>
-                View on GitHub
-              </a>
-            </div>
-        
-            <p>iOS app replicating a CAD-CAM system with QR code integration.</p>
-        
-            <div class="project-tags">
-              <span>Swift</span>
-              <span>SwiftUI</span>
-              <span>Xcode</span>
-              <span>Alamofire</span>
-              <span>API</span>
-            </div>
-          </div>
-        </div>
-    
-      </div>
-    </div>
-
-    <div class="card hidden" id="certifications">
-      <h2>📜 Certifications</h2>
-      <p>
-        <a href="/docs/CCNA_certificate.pdf" target="_blank">
-          CCNA: Introduction to Networks
-        </a>
-      </p>
-    </div>
-
-    <div class="card" id="skills">
-      <h2>🧠 Skills</h2>
-      <p>My technical stack</p>
-    
-      <div class="skills-grid">
-    
-        <div class="skill"><img src="https://skillicons.dev/icons?i=c"><span>C</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=cpp"><span>C++</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=js"><span>JavaScript</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=html"><span>HTML</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=css"><span>CSS</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=cs"><span>C#</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=swift"><span>Swift</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=androidstudio"><span>Android Studio</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=mysql"><span>MySQL</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=php"><span>PHP</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=git"><span>Git</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=github"><span>GitHub</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=mongodb"><span>MongoDB</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=cassandra"><span>Cassandra</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=postgres"><span>PostgreSQL</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=visualstudio"><span>Visual Studio</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=docker"><span>Docker</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=vscode"><span>VS Code</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=aws"><span>AWS</span></div>
-        <div class="skill"><img src="https://skillicons.dev/icons?i=net"><span>.NET</span></div>
-    
-      </div>
-    </div>
-
-    <div class="card hidden" id="contact">
-      <h2>📫 Contact</h2>
-      <p>Email: edishodja@icloud.com</p>
-      <p>
-        <a href="https://github.com/Leddosja" target="_blank">GitHub Profile →</a>
-      </p>
-    </div>
-
-  </div>
-</div>
-
-<footer>
-  © 2026 Edis Hodja — Portfolio
-</footer>
-
-<script>
-  const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry, index) => {
-
-    if (entry.isIntersecting) {
-      setTimeout(() => {
-        entry.target.classList.add("show");
-      }, index * 120);
-    } else {
-      entry.target.classList.remove("show");
-    }
-
-  });
-  }, {
-    threshold: 0.2
-  });
-
-  document.querySelectorAll(".card").forEach(el => observer.observe(el));
-</script>
-
-<script>
-  function toggleSkills() {
-    const popup = document.getElementById("skillsPopup");
-    const arrow = document.getElementById("skillsArrow");
-
-    popup.classList.toggle("active");
-    arrow.classList.toggle("open");
-  }
-</script>
-
-<script>
-  const text = "UniPD Student • Mobile Dev • Future Full Stack";
-  const typingElement = document.getElementById("typing-text");
-
-  let index = 0;
-
-  function typeEffect() {
-    if (index < text.length) {
-      typingElement.textContent += text.charAt(index);
-      index++;
-      setTimeout(typeEffect, 80); // velocità (più basso = più veloce)
-    }
-  }
-
-  // avvia quando la pagina è pronta
-  window.addEventListener("load", typeEffect);
-</script>
-
-<script>
-  function updateSkillLabels() {
-    const skills = document.querySelectorAll(".skill");
-    const container = document.querySelector(".skills-grid");
-
-    const containerRect = container.getBoundingClientRect();
-    const containerMiddle = containerRect.top + containerRect.height / 2;
-
-    skills.forEach(skill => {
-      const rect = skill.getBoundingClientRect();
-      const skillCenter = rect.top + rect.height / 2;
-
-      skill.classList.remove("top", "bottom");
-
-      if (skillCenter < containerMiddle) {
-        skill.classList.add("top");
-      } else {
-        skill.classList.add("bottom");
+        popup.classList.toggle("active");
+        arrow.classList.toggle("open");
       }
-    });
-  }
+    </script>
 
-  window.addEventListener("load", updateSkillLabels);
-  window.addEventListener("scroll", updateSkillLabels);
-  window.addEventListener("resize", updateSkillLabels);
-</script>
+    <script>
+      const text = "UniPD Student • Mobile Dev • Future Full Stack";
+      const typingElement = document.getElementById("typing-text");
 
-</body>
+      let index = 0;
+
+      function typeEffect() {
+        if (index < text.length) {
+          typingElement.textContent += text.charAt(index);
+          index++;
+          setTimeout(typeEffect, 80); // velocità (più basso = più veloce)
+        }
+      }
+
+      // avvia quando la pagina è pronta
+      window.addEventListener("load", typeEffect);
+    </script>
+
+    <script>
+      function updateSkillLabels() {
+        const skills = document.querySelectorAll(".skill");
+        const container = document.querySelector(".skills-grid");
+
+        const containerRect = container.getBoundingClientRect();
+        const containerMiddle = containerRect.top + containerRect.height / 2;
+
+        skills.forEach((skill) => {
+          const rect = skill.getBoundingClientRect();
+          const skillCenter = rect.top + rect.height / 2;
+
+          skill.classList.remove("top", "bottom");
+
+          if (skillCenter < containerMiddle) {
+            skill.classList.add("top");
+          } else {
+            skill.classList.add("bottom");
+          }
+        });
+      }
+
+      window.addEventListener("load", updateSkillLabels);
+      window.addEventListener("scroll", updateSkillLabels);
+      window.addEventListener("resize", updateSkillLabels);
+    </script>
+  </body>
 </html>
