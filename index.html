@@ -18,10 +18,20 @@
       <div class="nav-container">
         <span class="logo">Portfolio</span>
         <div class="nav-links">
-          <a href="#">Home</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
+          <a href="#" id="nav-home">Home</a>
+          <a href="#projects" id="nav-projects">Projects</a>
+          <a href="#certifications" id="nav-certifications">Certifications</a>
+          <a href="#skills" id="nav-skills">Skills</a>
+          <a href="#contact" id="nav-contact">Contact</a>
+        </div>
+
+        <div class="lang-switch">
+          <select id="langSelect" class="lang-select" onchange="changeLanguage(this.value)">
+            <option value="en" selected>English (default)</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="it">Italiano</option>
+          </select>
         </div>
       </div>
     </nav>
@@ -36,18 +46,18 @@
     <div class="container main-container">
       <div class="vertical">
         <div class="card big about-highlight">
-          <h2>👤 About Me</h2>
+          <h2 class="section-title" id="about-title">About Me</h2>
 
           <div class="about-text">
-            <p>
-              I am a Computer Science student at the University of Padua with a
-              strong interest in software development and modern technologies.
-              Through my academic path and hands-on experience, I have developed
-              practical skills in web and mobile application development,
-              working with APIs, databases, and real-world systems.
+            <p id="about-p1">
+              I am a graduate in Computer Science (L-31) from the University of
+              Padua, with a strong interest in software development and modern
+              technologies. Through my academic path and hands-on experience, I
+              have developed practical skills in web and mobile application
+              development, working with APIs, databases, and real-world systems.
             </p>
 
-            <p>
+            <p id="about-p2">
               I enjoy building clean and efficient solutions, focusing on both
               functionality and user experience. My background includes
               experience with multiple programming languages and technologies,
@@ -55,7 +65,7 @@
               software design.
             </p>
 
-            <p>
+            <p id="about-p3">
               I am a motivated and curious learner, always looking to improve my
               skills and take on new challenges. My goal is to grow as a
               developer and contribute to meaningful and innovative projects.
@@ -64,8 +74,8 @@
         </div>
 
         <div class="card" id="projects">
-          <h2>💼 Projects</h2>
-          <p>Some of my projects</p>
+          <h2 class="section-title" id="projects-title">Projects</h2>
+          <p id="projects-subtitle">Some of my projects</p>
 
           <div class="projects-grid">
             <!-- PROJECT 1 -->
@@ -98,11 +108,11 @@
                   0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"
                       />
                     </svg>
-                    View on GitHub
+                    <span class="github-btn-text">View on GitHub</span>
                   </a>
                 </div>
 
-                <p>
+                <p id="project-desc-1">
                   C-based application for handling shipping data with direct
                   PostgreSQL database interaction.
                 </p>
@@ -146,11 +156,11 @@
                   0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"
                       />
                     </svg>
-                    View on GitHub
+                    <span class="github-btn-text">View on GitHub</span>
                   </a>
                 </div>
 
-                <p>
+                <p id="project-desc-2">
                   C# application for environmental data monitoring using AWS
                   DynamoDB.
                 </p>
@@ -195,11 +205,11 @@
                   0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"
                       />
                     </svg>
-                    View on GitHub
+                    <span class="github-btn-text">View on GitHub</span>
                   </a>
                 </div>
 
-                <p>Metro management web app built with PHP and MySQL</p>
+                <p id="project-desc-3">Metro management web app built with PHP and MySQL</p>
 
                 <div class="project-tags">
                   <span>PHP</span>
@@ -241,11 +251,11 @@
                   0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"
                       />
                     </svg>
-                    View on GitHub
+                    <span class="github-btn-text">View on GitHub</span>
                   </a>
                 </div>
 
-                <p>
+                <p id="project-desc-4">
                   iOS app replicating a CAD-CAM system with QR code integration.
                 </p>
 
@@ -289,11 +299,11 @@
                   0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"
                       />
                     </svg>
-                    View on GitHub
+                    <span class="github-btn-text">View on GitHub</span>
                   </a>
                 </div>
 
-                <p>
+                <p id="project-desc-5">
                   Official Coderius project MVP for automated EN 18031
                   compliance verification using a React frontend and Python
                   backend.
@@ -309,21 +319,138 @@
                 </div>
               </div>
             </div>
+
+            <!-- PROJECT 6 -->
+            <div class="project-card">
+              <div class="project-content">
+                <div class="project-header">
+                  <h3>Automated Ticketing Platform - Laravel & Filament</h3>
+
+                  <a
+                    href="https://github.com/Leddosja/prototipo-biglietteria"
+                    target="_blank"
+                    class="github-btn"
+                  >
+                    <svg
+                      height="18"
+                      width="18"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38
+                  0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+                  -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
+                  .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+                  0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12
+                  0 0 .67-.21 2.2.82a7.66 7.66 0 012-.27c.68 0 1.36.09 2 .27
+                  1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
+                  .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95
+                  .29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2
+                  0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"
+                      />
+                    </svg>
+                    <span class="github-btn-text">View on GitHub</span>
+                  </a>
+                </div>
+
+                <p id="project-desc-6">
+                  Event ticketing and box-office prototype for my Computer
+                  Science thesis, compliant with Italian AdE/SIAE regulations,
+                  with a Filament admin panel for organizers, venues, events,
+                  pricing, and orders.
+                </p>
+
+                <div class="project-tags">
+                  <span>PHP</span>
+                  <span>Laravel</span>
+                  <span>Filament</span>
+                  <span>Blade</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROJECT 7 -->
+            <div class="project-card">
+              <div class="project-content">
+                <div class="project-header">
+                  <h3>VitalPath - Medical Appointment Booking</h3>
+
+                  <a
+                    href="https://github.com/roberto695/progetto_tec_web"
+                    target="_blank"
+                    class="github-btn"
+                  >
+                    <svg
+                      height="18"
+                      width="18"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38
+                  0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+                  -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
+                  .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+                  0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12
+                  0 0 .67-.21 2.2.82a7.66 7.66 0 012-.27c.68 0 1.36.09 2 .27
+                  1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
+                  .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95
+                  .29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2
+                  0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"
+                      />
+                    </svg>
+                    <span class="github-btn-text">View on GitHub</span>
+                  </a>
+                </div>
+
+                <p id="project-desc-7">
+                  University group project: a PHP medical appointment booking
+                  platform with User/Admin roles, MariaDB, and Docker.
+                </p>
+
+                <div class="project-tags">
+                  <span>PHP</span>
+                  <span>JavaScript</span>
+                  <span>CSS</span>
+                  <span>MariaDB</span>
+                  <span>Docker</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="card hidden" id="certifications">
-          <h2>📜 Certifications</h2>
-          <p>
-            <a href="/docs/CCNA_certificate.pdf" target="_blank">
-              CCNA: Introduction to Networks
+          <h2 class="section-title" id="cert-title">Certifications</h2>
+          <p id="cert-subtitle">My professional certifications</p>
+
+          <div class="certifications-grid">
+            <a href="docs/CCNA_certificate.pdf" target="_blank" class="cert-card">
+              <div class="cert-banner cert-banner-network">
+                <img src="img/cisco-logo.svg" alt="Cisco" class="cert-logo" />
+              </div>
+              <div class="cert-content">
+                <h3>CCNA: Introduction to Networks</h3>
+                <p>Cisco Networking Academy</p>
+              </div>
             </a>
-          </p>
+
+            <a href="docs/B2.pdf" target="_blank" class="cert-card">
+              <div class="cert-banner cert-banner-language">
+                <img src="img/unipd-logo.svg" alt="Università degli Studi di Padova" class="cert-logo" />
+              </div>
+              <div class="cert-content">
+                <h3>English B2</h3>
+                <p id="cert-desc-2">Reading and Listening</p>
+              </div>
+            </a>
+          </div>
         </div>
 
         <div class="card" id="skills">
-          <h2>🧠 Skills</h2>
-          <p>My technical stack</p>
+          <h2 class="section-title" id="skills-title">Skills</h2>
+          <p id="skills-subtitle">My technical stack</p>
 
           <div class="skills-grid">
             <div class="skill">
@@ -335,6 +462,16 @@
             <div class="skill">
               <img src="https://skillicons.dev/icons?i=js" /><span
                 >JavaScript</span
+              >
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=ts" /><span
+                >TypeScript</span
+              >
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=react" /><span
+                >React</span
               >
             </div>
             <div class="skill">
@@ -363,6 +500,21 @@
             </div>
             <div class="skill">
               <img src="https://skillicons.dev/icons?i=php" /><span>PHP</span>
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=laravel" /><span
+                >Laravel</span
+              >
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=py" /><span
+                >Python</span
+              >
+            </div>
+            <div class="skill">
+              <img src="https://skillicons.dev/icons?i=flask" /><span
+                >Flask</span
+              >
             </div>
             <div class="skill">
               <img src="https://skillicons.dev/icons?i=git" /><span>Git</span>
@@ -412,10 +564,10 @@
         </div>
 
         <div class="card hidden" id="contact">
-          <h2>📫 Contact</h2>
-          <p>Email: edishodja@icloud.com</p>
+          <h2 class="section-title" id="contact-title">Contact</h2>
+          <p><span id="contact-email-label">Email:</span> edishodja@icloud.com</p>
           <p>
-            <a href="https://github.com/Leddosja" target="_blank"
+            <a href="https://github.com/Leddosja" target="_blank" id="contact-github-link"
               >GitHub Profile →</a
             >
           </p>
@@ -447,6 +599,178 @@
     </script>
 
     <script>
+      const translations = {
+        en: {
+          navHome: "Home",
+          navProjects: "Projects",
+          navCertifications: "Certifications",
+          navSkills: "Skills",
+          navContact: "Contact",
+          tagline: "Computer Science Graduate • Mobile Dev • Full Stack",
+          aboutTitle: "About Me",
+          aboutP1: "I am a graduate in Computer Science (L-31) from the University of Padua, with a strong interest in software development and modern technologies. Through my academic path and hands-on experience, I have developed practical skills in web and mobile application development, working with APIs, databases, and real-world systems.",
+          aboutP2: "I enjoy building clean and efficient solutions, focusing on both functionality and user experience. My background includes experience with multiple programming languages and technologies, as well as a solid foundation in algorithms, networking, and software design.",
+          aboutP3: "I am a motivated and curious learner, always looking to improve my skills and take on new challenges. My goal is to grow as a developer and contribute to meaningful and innovative projects.",
+          projectsTitle: "Projects",
+          projectsSubtitle: "Some of my projects",
+          projectDesc1: "C-based application for handling shipping data with direct PostgreSQL database interaction.",
+          projectDesc2: "C# application for environmental data monitoring using AWS DynamoDB.",
+          projectDesc3: "Metro management web app built with PHP and MySQL",
+          projectDesc4: "iOS app replicating a CAD-CAM system with QR code integration.",
+          projectDesc5: "Official Coderius project MVP for automated EN 18031 compliance verification using a React frontend and Python backend.",
+          projectDesc6: "Event ticketing and box-office prototype for my Computer Science thesis, compliant with Italian AdE/SIAE regulations, with a Filament admin panel for organizers, venues, events, pricing, and orders.",
+          projectDesc7: "University group project: a PHP medical appointment booking platform with User/Admin roles, MariaDB, and Docker.",
+          githubBtn: "View on GitHub",
+          certTitle: "Certifications",
+          certSubtitle: "My professional certifications",
+          certDesc2: "Reading and Listening",
+          skillsTitle: "Skills",
+          skillsSubtitle: "My technical stack",
+          contactTitle: "Contact",
+          contactEmailLabel: "Email:",
+          contactGithubLink: "GitHub Profile →",
+        },
+        es: {
+          navHome: "Inicio",
+          navProjects: "Proyectos",
+          navCertifications: "Certificaciones",
+          navSkills: "Habilidades",
+          navContact: "Contacto",
+          tagline: "Graduado en Informática • Desarrollador Móvil • Full Stack",
+          aboutTitle: "Sobre mí",
+          aboutP1: "Soy graduado en Informática (L-31) por la Universidad de Padua, con un gran interés en el desarrollo de software y las tecnologías modernas. A través de mi formación académica y mi experiencia práctica, he desarrollado habilidades concretas en el desarrollo de aplicaciones web y móviles, trabajando con APIs, bases de datos y sistemas reales.",
+          aboutP2: "Disfruto construyendo soluciones limpias y eficientes, centrándome tanto en la funcionalidad como en la experiencia de usuario. Mi formación incluye experiencia con múltiples lenguajes y tecnologías de programación, además de una base sólida en algoritmos, redes y diseño de software.",
+          aboutP3: "Soy una persona motivada y curiosa, siempre buscando mejorar mis habilidades y afrontar nuevos retos. Mi objetivo es crecer como desarrollador y contribuir a proyectos significativos e innovadores.",
+          projectsTitle: "Proyectos",
+          projectsSubtitle: "Algunos de mis proyectos",
+          projectDesc1: "Aplicación en C para la gestión de datos de envío con interacción directa con una base de datos PostgreSQL.",
+          projectDesc2: "Aplicación en C# para el monitoreo de datos ambientales mediante AWS DynamoDB.",
+          projectDesc3: "Aplicación web para la gestión del metro, desarrollada con PHP y MySQL",
+          projectDesc4: "Aplicación iOS que replica un sistema CAD-CAM con integración de códigos QR.",
+          projectDesc5: "MVP oficial del proyecto Coderius para la verificación automatizada del cumplimiento de la norma EN 18031, con frontend en React y backend en Python.",
+          projectDesc6: "Prototipo de venta de entradas y gestión de taquilla para mi tesis de Informática, conforme a la normativa fiscal italiana AdE/SIAE, con panel Filament para organizadores, recintos, eventos, precios y pedidos.",
+          projectDesc7: "Proyecto grupal universitario: plataforma PHP de reserva de citas médicas con roles Usuario/Administrador, MariaDB y Docker.",
+          githubBtn: "Ver en GitHub",
+          certTitle: "Certificaciones",
+          certSubtitle: "Mis certificaciones profesionales",
+          certDesc2: "Lectura y Comprensión Auditiva",
+          skillsTitle: "Habilidades",
+          skillsSubtitle: "Mi stack tecnológico",
+          contactTitle: "Contacto",
+          contactEmailLabel: "Correo electrónico:",
+          contactGithubLink: "Perfil de GitHub →",
+        },
+        fr: {
+          navHome: "Accueil",
+          navProjects: "Projets",
+          navCertifications: "Certifications",
+          navSkills: "Compétences",
+          navContact: "Contact",
+          tagline: "Diplômé en Informatique • Développeur Mobile • Full Stack",
+          aboutTitle: "À propos de moi",
+          aboutP1: "Je suis diplômé en informatique (L-31) de l'Université de Padoue, avec un grand intérêt pour le développement logiciel et les technologies modernes. Grâce à mon parcours académique et à mon expérience pratique, j'ai développé des compétences concrètes dans le développement d'applications web et mobiles, en travaillant avec des API, des bases de données et des systèmes réels.",
+          aboutP2: "J'aime concevoir des solutions propres et efficaces, en me concentrant à la fois sur la fonctionnalité et l'expérience utilisateur. Mon parcours comprend une expérience avec plusieurs langages et technologies de programmation, ainsi qu'une solide base en algorithmique, en réseaux et en conception logicielle.",
+          aboutP3: "Je suis une personne motivée et curieuse, toujours à la recherche d'améliorer mes compétences et de relever de nouveaux défis. Mon objectif est de progresser en tant que développeur et de contribuer à des projets significatifs et innovants.",
+          projectsTitle: "Projets",
+          projectsSubtitle: "Quelques-uns de mes projets",
+          projectDesc1: "Application en C pour la gestion des données d'expédition avec interaction directe avec une base de données PostgreSQL.",
+          projectDesc2: "Application en C# pour la surveillance de données environnementales via AWS DynamoDB.",
+          projectDesc3: "Application web de gestion du métro, développée avec PHP et MySQL",
+          projectDesc4: "Application iOS reproduisant un système CAD-CAM avec intégration de codes QR.",
+          projectDesc5: "MVP officiel du projet Coderius pour la vérification automatisée de la conformité à la norme EN 18031, avec un frontend React et un backend Python.",
+          projectDesc6: "Prototype de billetterie et de gestion de guichet pour mon mémoire en informatique, conforme à la réglementation fiscale italienne AdE/SIAE, avec un panneau Filament pour organisateurs, lieux, événements, tarifs et commandes.",
+          projectDesc7: "Projet de groupe universitaire : plateforme PHP de prise de rendez-vous médicaux avec rôles Utilisateur/Administrateur, MariaDB et Docker.",
+          githubBtn: "Voir sur GitHub",
+          certTitle: "Certifications",
+          certSubtitle: "Mes certifications professionnelles",
+          certDesc2: "Lecture et Compréhension Orale",
+          skillsTitle: "Compétences",
+          skillsSubtitle: "Ma stack technique",
+          contactTitle: "Contact",
+          contactEmailLabel: "E-mail :",
+          contactGithubLink: "Profil GitHub →",
+        },
+        it: {
+          navHome: "Home",
+          navProjects: "Progetti",
+          navCertifications: "Certificazioni",
+          navSkills: "Competenze",
+          navContact: "Contatti",
+          tagline: "Laureato in Informatica • Sviluppatore Mobile • Full Stack",
+          aboutTitle: "Chi sono",
+          aboutP1: "Sono laureato in Informatica (L-31) presso l'Università degli Studi di Padova, con un forte interesse per lo sviluppo software e le tecnologie moderne. Attraverso il mio percorso accademico e l'esperienza pratica, ho sviluppato competenze concrete nello sviluppo di applicazioni web e mobile, lavorando con API, database e sistemi reali.",
+          aboutP2: "Mi piace costruire soluzioni pulite ed efficienti, concentrandomi sia sulla funzionalità che sull'esperienza utente. Il mio background include esperienza con diversi linguaggi e tecnologie di programmazione, oltre a solide basi in algoritmi, reti e progettazione software.",
+          aboutP3: "Sono una persona motivata e curiosa, sempre alla ricerca di migliorare le mie competenze e affrontare nuove sfide. Il mio obiettivo è crescere come sviluppatore e contribuire a progetti significativi e innovativi.",
+          projectsTitle: "Progetti",
+          projectsSubtitle: "Alcuni dei miei progetti",
+          projectDesc1: "Applicazione in C per la gestione dei dati di spedizione con interazione diretta con un database PostgreSQL.",
+          projectDesc2: "Applicazione in C# per il monitoraggio di dati ambientali tramite AWS DynamoDB.",
+          projectDesc3: "Applicazione web per la gestione della metropolitana, sviluppata con PHP e MySQL",
+          projectDesc4: "App iOS che replica un sistema CAD-CAM con integrazione di codici QR.",
+          projectDesc5: "MVP ufficiale del progetto Coderius per la verifica automatizzata della conformità alla norma EN 18031, con frontend React e backend Python.",
+          projectDesc6: "Prototipo di biglietteria e box-office per la mia tesi in Informatica, conforme alla normativa fiscale italiana AdE/SIAE, con pannello Filament per organizzatori, locali, eventi, prezzi e ordini.",
+          projectDesc7: "Progetto di gruppo universitario: piattaforma PHP per la prenotazione di visite mediche con ruoli Utente/Amministratore, MariaDB e Docker.",
+          githubBtn: "Vedi su GitHub",
+          certTitle: "Certificazioni",
+          certSubtitle: "Le mie certificazioni professionali",
+          certDesc2: "Lettura e Ascolto",
+          skillsTitle: "Competenze",
+          skillsSubtitle: "Il mio stack tecnico",
+          contactTitle: "Contatti",
+          contactEmailLabel: "Email:",
+          contactGithubLink: "Profilo GitHub →",
+        },
+      };
+
+      function setText(id, value) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      }
+
+      function changeLanguage(lang) {
+        const t = translations[lang] || translations.en;
+
+        setText("nav-home", t.navHome);
+        setText("nav-projects", t.navProjects);
+        setText("nav-certifications", t.navCertifications);
+        setText("nav-skills", t.navSkills);
+        setText("nav-contact", t.navContact);
+
+        updateTagline(lang);
+
+        setText("about-title", t.aboutTitle);
+        setText("about-p1", t.aboutP1);
+        setText("about-p2", t.aboutP2);
+        setText("about-p3", t.aboutP3);
+
+        setText("projects-title", t.projectsTitle);
+        setText("projects-subtitle", t.projectsSubtitle);
+        setText("project-desc-1", t.projectDesc1);
+        setText("project-desc-2", t.projectDesc2);
+        setText("project-desc-3", t.projectDesc3);
+        setText("project-desc-4", t.projectDesc4);
+        setText("project-desc-5", t.projectDesc5);
+        setText("project-desc-6", t.projectDesc6);
+        setText("project-desc-7", t.projectDesc7);
+
+        document
+          .querySelectorAll(".github-btn-text")
+          .forEach((el) => (el.textContent = t.githubBtn));
+
+        setText("cert-title", t.certTitle);
+        setText("cert-subtitle", t.certSubtitle);
+        setText("cert-desc-2", t.certDesc2);
+
+        setText("skills-title", t.skillsTitle);
+        setText("skills-subtitle", t.skillsSubtitle);
+
+        setText("contact-title", t.contactTitle);
+        setText("contact-email-label", t.contactEmailLabel);
+        setText("contact-github-link", t.contactGithubLink);
+      }
+    </script>
+
+    <script>
       function toggleSkills() {
         const popup = document.getElementById("skillsPopup");
         const arrow = document.getElementById("skillsArrow");
@@ -457,21 +781,33 @@
     </script>
 
     <script>
-      const text = "UniPD Student • Mobile Dev • Future Full Stack";
       const typingElement = document.getElementById("typing-text");
+      let typingTimeoutId = null;
 
-      let index = 0;
+      function typeEffect(text) {
+        clearTimeout(typingTimeoutId);
+        typingElement.textContent = "";
 
-      function typeEffect() {
-        if (index < text.length) {
-          typingElement.textContent += text.charAt(index);
-          index++;
-          setTimeout(typeEffect, 80); // velocità (più basso = più veloce)
+        let index = 0;
+
+        function step() {
+          if (index < text.length) {
+            typingElement.textContent += text.charAt(index);
+            index++;
+            typingTimeoutId = setTimeout(step, 80); // velocità (più basso = più veloce)
+          }
         }
+
+        step();
+      }
+
+      function updateTagline(lang) {
+        const t = translations[lang] || translations.en;
+        typeEffect(t.tagline);
       }
 
       // avvia quando la pagina è pronta
-      window.addEventListener("load", typeEffect);
+      window.addEventListener("load", () => typeEffect(translations.en.tagline));
     </script>
 
     <script>
