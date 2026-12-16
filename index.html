@@ -448,6 +448,28 @@
           </div>
         </div>
 
+        <div class="card" id="cv">
+          <h2 class="section-title" id="cv-title">Curriculum</h2>
+          <p id="cv-subtitle">A quick look at my full resume</p>
+
+          <button type="button" class="cv-preview-card" onclick="openCVModal()">
+            <div class="cv-preview-stack">
+              <div class="cv-preview-page cv-preview-page-back">
+                <img src="img/cv/thumb-2.jpg" alt="CV preview page 2" draggable="false" />
+              </div>
+              <div class="cv-preview-page cv-preview-page-front">
+                <img src="img/cv/thumb-1.jpg" alt="CV preview page 1" draggable="false" />
+                <div class="cv-preview-overlay">
+                  <svg height="20" width="20" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+                  </svg>
+                  <span id="cv-preview-cta">View Resume</span>
+                </div>
+              </div>
+            </div>
+          </button>
+        </div>
+
         <div class="card" id="skills">
           <h2 class="section-title" id="skills-title">Skills</h2>
           <p id="skills-subtitle">My technical stack</p>
@@ -577,6 +599,44 @@
 
     <footer>© 2026 Edis Hodja — Portfolio</footer>
 
+    <!-- ===== CV MODAL ===== -->
+    <div class="cv-modal-overlay" id="cvModalOverlay" onclick="handleCVOverlayClick(event)">
+      <div class="cv-modal">
+        <div class="cv-modal-topbar">
+          <span class="cv-modal-title" id="cv-modal-title">Curriculum Vitae</span>
+          <button type="button" class="cv-close-btn" onclick="closeCVModal()" aria-label="Close">✕</button>
+        </div>
+
+        <div class="cv-book-stage">
+          <button type="button" class="cv-nav-arrow cv-nav-prev" id="cvPrevBtn" onclick="cvFlip(-1)" aria-label="Previous page">‹</button>
+
+          <div class="cv-book-wrapper">
+            <div class="cv-book" id="cvBook">
+              <div class="cv-page cv-page-1">
+                <div class="cv-doc" id="cv-page-1-content"></div>
+              </div>
+              <div class="cv-page cv-page-2">
+                <div class="cv-doc" id="cv-page-2-content"></div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="cv-nav-arrow cv-nav-next" id="cvNextBtn" onclick="cvFlip(1)" aria-label="Next page">›</button>
+        </div>
+
+        <div class="cv-modal-bottombar">
+          <span class="cv-page-indicator" id="cvPageIndicator">1 / 2</span>
+          <a href="docs/CV_EdisHodja.pdf" download class="cv-download-btn">
+            <svg height="15" width="15" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M8 1a.5.5 0 0 1 .5.5v7.793l2.146-2.147a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 1 1 .708-.708L7.5 9.293V1.5A.5.5 0 0 1 8 1Z" />
+              <path d="M3 13.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5Z" />
+            </svg>
+            <span id="cv-download-text">Download PDF</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
     <script>
       const observer = new IntersectionObserver(
         (entries) => {
@@ -606,6 +666,72 @@
           navCertifications: "Certifications",
           navSkills: "Skills",
           navContact: "Contact",
+          cvSectionTitle: "Curriculum",
+          cvSectionSubtitle: "A quick look at my full resume",
+          cvPreviewCta: "View Resume",
+          cvModalTitle: "Curriculum Vitae",
+          cvDownloadBtn: "Download PDF",
+          cv: {
+            role: "Computer Science Graduate (L-31) · Software Developer",
+            meta: { dob: "Date of birth:", birthplace: "Place of birth:", nationality: "Nationality:", phone: "Phone:", email: "Email:", address: "Address:" },
+            nationalityValue: "Italian, Macedonian",
+            birthplaceValue: "Bassano del Grappa, Italy",
+            addressValue: "Via Tiziano, 2/3, 31020 San Zenone degli Ezzelini (TV), Italy",
+            sectionTitles: { presentation: "Presentation", experience: "Work Experience", education: "Education and Training", projects: "Projects", digitalSkills: "Digital Skills", softSkills: "Soft Skills", languageSkills: "Language Skills", certifications: "Certifications" },
+            presentationText: "Graduate in Computer Science (L-31) from the University of Padua, with hands-on experience in web and mobile development. During my full-stack internship I built the prototype of a fiscal ticketing system compliant with the Italian AdE/SIAE regulations (PHP/Laravel, Filament, Livewire, Stripe), the subject of my thesis. Previously, I developed an iOS app with company API integration and QR-code scanning. I'm interested in clean, reliable software design, teamwork, and continuously learning new technologies.",
+            jobs: [
+              { date: "09/2026 – 11/2026 · Curricular internship", title: "Full-Stack Developer Intern", company: "Spazio Dev S.r.l.", desc: "Prototype of a fiscal ticketing system compliant with the AdE/SIAE regulations, integrated as a module into the company CRM RelAi.", bullets: [
+                "Analysis of regulatory requirements, translated into verifiable application rules",
+                "PHP/Laravel backend: ticket issuance and cancellation, fiscal seal, hash-chained transaction logs, idempotency and optimistic locking",
+                "Filament back-office panel for organizers, venues, events, pricing and orders",
+                "White-label storefront with Livewire: OTP authentication, Stripe payments, QR-code tickets",
+              ]},
+              { date: "09/2023 – 07/2026 · Treviso, Italy", title: "Waiter", company: "Agriturismo", desc: "", bullets: [
+                "Table service and customer care during the busiest shifts, including events and large groups",
+                "Teamwork with kitchen and dining staff under pressure, alongside university studies",
+              ]},
+              { date: "05/2022 – 09/2022 · Onè di Fonte (TV), Italy · Curricular internship", title: "iOS Developer Intern", company: "Spazio3D - Brain Software S.r.l.", desc: "", bullets: [
+                "Development and porting of a mobile app from Android to iOS (Swift, SwiftUI, Alamofire)",
+                "Integration of company APIs for data access",
+                "Database interaction for managing production information",
+                "Implementation of QR-code scanning for data retrieval",
+                "Testing and debugging, in collaboration with the development team",
+              ]},
+            ],
+            education: [
+              { date: "10/2023 – 2026 · Padua, Italy", title: "Bachelor's Degree in Computer Science (L-31)", institution: "University of Padua", thesisLabel: "Thesis:", thesisText: "automated ticketing platform compliant with the AdE/SIAE regulations (Laravel, Filament), developed during the internship at Spazio Dev.", bullets: [
+                "Programming and software development paradigms (C, C++, HTML, JavaScript, CSS)",
+                "Algorithms and data structures · Databases and information systems (relational algebra, SQL)",
+                "Operating systems and computer networks · Cybersecurity · Software engineering",
+                "Discrete mathematics, algebra and probability",
+              ], level: "EQF Level 6 · 180 ECTS" },
+              { date: "09/2018 – 06/2023 · Castelfranco Veneto (TV), Italy", title: "Technical High School Diploma – Computer Science and Telecommunications", institution: "ITT “E. Barsanti”", bullets: [
+                "Programming (C#, Swift, HTML) · Systems and networks · Electronics and telecommunications",
+                "IT systems management and design · Lab work and project work",
+              ], level: "EQF Level 4" },
+            ],
+            projects: [
+              { title: "Automated Ticketing Platform", desc: "Ticketing and box-office prototype for my thesis, compliant with AdE/SIAE regulations, with a Filament admin panel.", tags: ["PHP","Laravel","Filament","Blade"] },
+              { title: "EN 18031 Compliance Verification MVP", desc: "Official Coderius project (Software Engineering): automated verification of EN 18031 compliance.", tags: ["React","TypeScript","Python","Flask","Docker"] },
+              { title: "VitalPath – Medical Appointment Booking", desc: "University group project: web platform with user/admin roles.", tags: ["PHP","JavaScript","MariaDB","Docker"] },
+              { title: "Shipping Management – C & PostgreSQL", desc: "C application for managing shipping data with direct access to PostgreSQL.", tags: ["C","SQL","PostgreSQL"] },
+              { title: "Environmental Monitoring with AWS DynamoDB", desc: "C# application for monitoring environmental data on a NoSQL database.", tags: ["C#",".NET","AWS SDK","DynamoDB"] },
+              { title: "Rome Metro Management", desc: "Web app for managing the metro network.", tags: ["PHP","MySQL","HTML/CSS"] },
+            ],
+            digital: {
+              labels: { languages: "Languages", frameworks: "Frameworks", database: "Database", tools: "Tools" },
+              languages: "C, C++, C#, JavaScript, TypeScript, PHP, Python, Swift, HTML, CSS, SQL",
+              frameworks: "Laravel, Filament, Livewire, React, Flask, .NET, SwiftUI",
+              database: "MySQL, MariaDB, PostgreSQL, MongoDB, Cassandra, AWS DynamoDB",
+              tools: "Git, GitHub, Docker, AWS, Stripe, VS Code, Visual Studio, Xcode, Android Studio, Office Suite",
+            },
+            softSkillsText: "Teamwork and sharing of technical solutions · Problem solving in practical contexts · Independent organization and task management · Precision in software development and testing · Clear communication · Stress management and customer orientation",
+            languageSkills: { nativeLabel: "Native languages:", nativeValue: "Italian, Macedonian", headers: ["Listening","Reading","Spoken production","Spoken interaction","Writing"], englishLabel: "English", englishLevels: ["B2","B2","B1","B1","B1"] },
+            certifications: [
+              { date: "12/2021 · Cisco Networking Academy", title: "CCNA R&S: Introduction to Networks", desc: "Networking fundamentals: network architectures, protocols, IP addressing, OSI and TCP/IP models, basic device configuration and cybersecurity principles." },
+            ],
+            consentText: "I authorize the processing of my personal data included in this CV in accordance with Italian Legislative Decree no. 196/2003 and Article 13 of EU Regulation 2016/679 (GDPR).",
+          },
           tagline: "Computer Science Graduate • Mobile Dev • Full Stack",
           aboutTitle: "About Me",
           aboutP1: "I am a graduate in Computer Science (L-31) from the University of Padua, with a strong interest in software development and modern technologies. Through my academic path and hands-on experience, I have developed practical skills in web and mobile application development, working with APIs, databases, and real-world systems.",
@@ -636,6 +762,72 @@
           navCertifications: "Certificaciones",
           navSkills: "Habilidades",
           navContact: "Contacto",
+          cvSectionTitle: "Currículum",
+          cvSectionSubtitle: "Un vistazo rápido a mi currículum completo",
+          cvPreviewCta: "Ver currículum",
+          cvModalTitle: "Currículum Vitae",
+          cvDownloadBtn: "Descargar PDF",
+          cv: {
+            role: "Graduado en Informática (L-31) · Desarrollador de Software",
+            meta: { dob: "Fecha de nacimiento:", birthplace: "Lugar de nacimiento:", nationality: "Nacionalidad:", phone: "Teléfono:", email: "Correo electrónico:", address: "Dirección:" },
+            nationalityValue: "Italiana, Macedonia",
+            birthplaceValue: "Bassano del Grappa, Italia",
+            addressValue: "Via Tiziano, 2/3, 31020 San Zenone degli Ezzelini (TV), Italia",
+            sectionTitles: { presentation: "Presentación", experience: "Experiencia Laboral", education: "Educación y Formación", projects: "Proyectos", digitalSkills: "Competencias Digitales", softSkills: "Competencias Transversales", languageSkills: "Competencias Lingüísticas", certifications: "Certificaciones" },
+            presentationText: "Graduado en Informática (L-31) por la Universidad de Padua, con experiencia práctica en desarrollo web y móvil. Durante mis prácticas full-stack realicé el prototipo de un sistema de venta de entradas fiscal conforme a la normativa italiana AdE/SIAE (PHP/Laravel, Filament, Livewire, Stripe), objeto de mi tesis de grado. Anteriormente desarrollé una aplicación iOS con integración de APIs empresariales y escaneo de códigos QR. Me interesan el diseño de software limpio y fiable, el trabajo en equipo y el aprendizaje continuo de nuevas tecnologías.",
+            jobs: [
+              { date: "09/2026 – 11/2026 · Prácticas curriculares", title: "Full-Stack Developer Intern", company: "Spazio Dev S.r.l.", desc: "Prototipo de un sistema de venta de entradas fiscal conforme a la normativa AdE/SIAE, integrado como módulo en el CRM corporativo RelAi.", bullets: [
+                "Análisis de los requisitos normativos y su traducción en reglas aplicativas verificables",
+                "Backend en PHP/Laravel: emisión y anulación de entradas, sello fiscal, registro de transacciones con cadena de hash, idempotencia y bloqueo optimista",
+                "Panel de administración con Filament para organizadores, recintos, eventos, precios y pedidos",
+                "Tienda white-label con Livewire: autenticación OTP, pagos con Stripe, entradas con código QR",
+              ]},
+              { date: "09/2023 – 07/2026 · Treviso, Italia", title: "Camarero", company: "Agriturismo", desc: "", bullets: [
+                "Servicio de mesas y atención al cliente durante los turnos más intensos, incluidos eventos y grupos numerosos",
+                "Trabajo en equipo con cocina y sala bajo presión, compaginado con los estudios universitarios",
+              ]},
+              { date: "05/2022 – 09/2022 · Onè di Fonte (TV), Italia · Prácticas curriculares", title: "iOS Developer Intern", company: "Spazio3D - Brain Software S.r.l.", desc: "", bullets: [
+                "Desarrollo y adaptación de una aplicación móvil de Android a iOS (Swift, SwiftUI, Alamofire)",
+                "Integración de APIs empresariales para el acceso a los datos",
+                "Interacción con bases de datos para la gestión de la información de producción",
+                "Implementación del escaneo de códigos QR para la recuperación de datos",
+                "Pruebas y depuración, en colaboración con el equipo de desarrollo",
+              ]},
+            ],
+            education: [
+              { date: "10/2023 – 2026 · Padua, Italia", title: "Grado en Informática (L-31)", institution: "Universidad de Padua", thesisLabel: "Tesis:", thesisText: "plataforma de venta de entradas automatizada conforme a la normativa AdE/SIAE (Laravel, Filament), desarrollada durante las prácticas en Spazio Dev.", bullets: [
+                "Programación y paradigmas de desarrollo de software (C, C++, HTML, JavaScript, CSS)",
+                "Algoritmos y estructuras de datos · Bases de datos y sistemas de información (álgebra relacional, SQL)",
+                "Sistemas operativos y redes de computadores · Ciberseguridad · Ingeniería del software",
+                "Matemática discreta, álgebra y probabilidad",
+              ], level: "Nivel EQF 6 · 180 ECTS" },
+              { date: "09/2018 – 06/2023 · Castelfranco Veneto (TV), Italia", title: "Bachillerato Técnico en Informática y Telecomunicaciones", institution: "ITT “E. Barsanti”", bullets: [
+                "Programación (C#, Swift, HTML) · Sistemas y redes · Electrónica y telecomunicaciones",
+                "Gestión y diseño de sistemas informáticos · Trabajo de laboratorio y proyectos",
+              ], level: "Nivel EQF 4" },
+            ],
+            projects: [
+              { title: "Plataforma de venta de entradas automatizada", desc: "Prototipo de venta de entradas y taquilla para mi tesis, conforme a la normativa AdE/SIAE, con panel de administración Filament.", tags: ["PHP","Laravel","Filament","Blade"] },
+              { title: "MVP de verificación de conformidad EN 18031", desc: "Proyecto oficial de Coderius (Ingeniería del Software): verificación automatizada de la conformidad con la norma EN 18031.", tags: ["React","TypeScript","Python","Flask","Docker"] },
+              { title: "VitalPath – Reserva de citas médicas", desc: "Proyecto universitario en grupo: plataforma web con roles de usuario/administrador.", tags: ["PHP","JavaScript","MariaDB","Docker"] },
+              { title: "Gestión de envíos – C y PostgreSQL", desc: "Aplicación en C para la gestión de datos de envío con acceso directo a PostgreSQL.", tags: ["C","SQL","PostgreSQL"] },
+              { title: "Monitoreo ambiental con AWS DynamoDB", desc: "Aplicación en C# para el monitoreo de datos ambientales en una base de datos NoSQL.", tags: ["C#",".NET","AWS SDK","DynamoDB"] },
+              { title: "Gestión del metro de Roma", desc: "Aplicación web para la gestión de la red de metro.", tags: ["PHP","MySQL","HTML/CSS"] },
+            ],
+            digital: {
+              labels: { languages: "Lenguajes", frameworks: "Frameworks", database: "Bases de datos", tools: "Herramientas" },
+              languages: "C, C++, C#, JavaScript, TypeScript, PHP, Python, Swift, HTML, CSS, SQL",
+              frameworks: "Laravel, Filament, Livewire, React, Flask, .NET, SwiftUI",
+              database: "MySQL, MariaDB, PostgreSQL, MongoDB, Cassandra, AWS DynamoDB",
+              tools: "Git, GitHub, Docker, AWS, Stripe, VS Code, Visual Studio, Xcode, Android Studio, Paquete Office",
+            },
+            softSkillsText: "Trabajo en equipo y puesta en común de soluciones técnicas · Resolución de problemas en contextos prácticos · Organización y gestión autónoma de las tareas · Precisión en el desarrollo y la verificación del software · Comunicación clara · Gestión del estrés y orientación al cliente",
+            languageSkills: { nativeLabel: "Lenguas maternas:", nativeValue: "Italiano, Macedonio", headers: ["Comprensión auditiva","Comprensión de lectura","Expresión oral","Interacción oral","Expresión escrita"], englishLabel: "Inglés", englishLevels: ["B2","B2","B1","B1","B1"] },
+            certifications: [
+              { date: "12/2021 · Cisco Networking Academy", title: "CCNA R&S: Introduction to Networks", desc: "Fundamentos de redes: arquitecturas de red, protocolos, direccionamiento IP, modelos OSI y TCP/IP, configuración básica de dispositivos y principios de ciberseguridad." },
+            ],
+            consentText: "Autorizo el tratamiento de mis datos personales incluidos en este CV conforme al Decreto Legislativo italiano n.º 196 de 2003 y al artículo 13 del Reglamento UE 2016/679 (RGPD).",
+          },
           tagline: "Graduado en Informática • Desarrollador Móvil • Full Stack",
           aboutTitle: "Sobre mí",
           aboutP1: "Soy graduado en Informática (L-31) por la Universidad de Padua, con un gran interés en el desarrollo de software y las tecnologías modernas. A través de mi formación académica y mi experiencia práctica, he desarrollado habilidades concretas en el desarrollo de aplicaciones web y móviles, trabajando con APIs, bases de datos y sistemas reales.",
@@ -666,6 +858,72 @@
           navCertifications: "Certifications",
           navSkills: "Compétences",
           navContact: "Contact",
+          cvSectionTitle: "CV",
+          cvSectionSubtitle: "Un aperçu rapide de mon CV complet",
+          cvPreviewCta: "Voir le CV",
+          cvModalTitle: "Curriculum Vitae",
+          cvDownloadBtn: "Télécharger le PDF",
+          cv: {
+            role: "Diplômé en Informatique (L-31) · Développeur de logiciels",
+            meta: { dob: "Date de naissance :", birthplace: "Lieu de naissance :", nationality: "Nationalité :", phone: "Téléphone :", email: "E-mail :", address: "Adresse :" },
+            nationalityValue: "Italienne, Macédonienne",
+            birthplaceValue: "Bassano del Grappa, Italie",
+            addressValue: "Via Tiziano, 2/3, 31020 San Zenone degli Ezzelini (TV), Italie",
+            sectionTitles: { presentation: "Présentation", experience: "Expérience Professionnelle", education: "Éducation et Formation", projects: "Projets", digitalSkills: "Compétences Numériques", softSkills: "Compétences Transversales", languageSkills: "Compétences Linguistiques", certifications: "Certifications" },
+            presentationText: "Diplômé en informatique (L-31) de l'Université de Padoue, avec une expérience pratique du développement web et mobile. Pendant mon stage full-stack, j'ai réalisé le prototype d'un système de billetterie fiscale conforme à la réglementation italienne AdE/SIAE (PHP/Laravel, Filament, Livewire, Stripe), sujet de mon mémoire de fin d'études. Auparavant, j'ai développé une application iOS avec intégration d'API d'entreprise et lecture de codes QR. Je m'intéresse à la conception de logiciels propres et fiables, au travail en équipe et à l'apprentissage continu de nouvelles technologies.",
+            jobs: [
+              { date: "09/2026 – 11/2026 · Stage curriculaire", title: "Full-Stack Developer Intern", company: "Spazio Dev S.r.l.", desc: "Prototype d'un système de billetterie fiscale conforme à la réglementation AdE/SIAE, intégré comme module dans le CRM de l'entreprise RelAi.", bullets: [
+                "Analyse des exigences réglementaires et traduction en règles applicatives vérifiables",
+                "Backend en PHP/Laravel : émission et annulation des billets, sceau fiscal, journaux de transactions avec chaîne de hachage, idempotence et verrouillage optimiste",
+                "Panneau d'administration avec Filament pour les organisateurs, lieux, événements, tarifs et commandes",
+                "Boutique en marque blanche avec Livewire : authentification OTP, paiements Stripe, billets avec code QR",
+              ]},
+              { date: "09/2023 – 07/2026 · Trévise, Italie", title: "Serveur", company: "Agriturismo", desc: "", bullets: [
+                "Service en salle et relation client lors des services les plus intenses, y compris lors d'événements et de grands groupes",
+                "Travail d'équipe avec la cuisine et la salle sous pression, mené en parallèle des études universitaires",
+              ]},
+              { date: "05/2022 – 09/2022 · Onè di Fonte (TV), Italie · Stage curriculaire", title: "iOS Developer Intern", company: "Spazio3D - Brain Software S.r.l.", desc: "", bullets: [
+                "Développement et portage d'une application mobile d'Android vers iOS (Swift, SwiftUI, Alamofire)",
+                "Intégration d'API d'entreprise pour l'accès aux données",
+                "Interaction avec les bases de données pour la gestion des informations de production",
+                "Mise en œuvre de la lecture de codes QR pour la récupération des données",
+                "Tests et débogage, en collaboration avec l'équipe de développement",
+              ]},
+            ],
+            education: [
+              { date: "10/2023 – 2026 · Padoue, Italie", title: "Licence en Informatique (L-31)", institution: "Université de Padoue", thesisLabel: "Mémoire :", thesisText: "plateforme de billetterie automatisée conforme à la réglementation AdE/SIAE (Laravel, Filament), développée pendant le stage chez Spazio Dev.", bullets: [
+                "Programmation et paradigmes de développement logiciel (C, C++, HTML, JavaScript, CSS)",
+                "Algorithmes et structures de données · Bases de données et systèmes d'information (algèbre relationnelle, SQL)",
+                "Systèmes d'exploitation et réseaux informatiques · Cybersécurité · Génie logiciel",
+                "Mathématiques discrètes, algèbre et probabilités",
+              ], level: "Niveau EQF 6 · 180 ECTS" },
+              { date: "09/2018 – 06/2023 · Castelfranco Veneto (TV), Italie", title: "Baccalauréat Technologique en Informatique et Télécommunications", institution: "ITT « E. Barsanti »", bullets: [
+                "Programmation (C#, Swift, HTML) · Systèmes et réseaux · Électronique et télécommunications",
+                "Gestion et conception de systèmes informatiques · Travaux pratiques et projets",
+              ], level: "Niveau EQF 4" },
+            ],
+            projects: [
+              { title: "Plateforme de billetterie automatisée", desc: "Prototype de billetterie et de gestion de guichet pour mon mémoire, conforme à la réglementation AdE/SIAE, avec un panneau d'administration Filament.", tags: ["PHP","Laravel","Filament","Blade"] },
+              { title: "MVP de vérification de conformité EN 18031", desc: "Projet officiel Coderius (génie logiciel) : vérification automatisée de la conformité à la norme EN 18031.", tags: ["React","TypeScript","Python","Flask","Docker"] },
+              { title: "VitalPath – Prise de rendez-vous médicaux", desc: "Projet universitaire de groupe : plateforme web avec rôles utilisateur/administrateur.", tags: ["PHP","JavaScript","MariaDB","Docker"] },
+              { title: "Gestion des expéditions – C et PostgreSQL", desc: "Application en C pour la gestion des données d'expédition avec accès direct à PostgreSQL.", tags: ["C","SQL","PostgreSQL"] },
+              { title: "Surveillance environnementale avec AWS DynamoDB", desc: "Application C# pour la surveillance de données environnementales sur une base de données NoSQL.", tags: ["C#",".NET","AWS SDK","DynamoDB"] },
+              { title: "Gestion du métro de Rome", desc: "Application web pour la gestion du réseau de métro.", tags: ["PHP","MySQL","HTML/CSS"] },
+            ],
+            digital: {
+              labels: { languages: "Langages", frameworks: "Frameworks", database: "Bases de données", tools: "Outils" },
+              languages: "C, C++, C#, JavaScript, TypeScript, PHP, Python, Swift, HTML, CSS, SQL",
+              frameworks: "Laravel, Filament, Livewire, React, Flask, .NET, SwiftUI",
+              database: "MySQL, MariaDB, PostgreSQL, MongoDB, Cassandra, AWS DynamoDB",
+              tools: "Git, GitHub, Docker, AWS, Stripe, VS Code, Visual Studio, Xcode, Android Studio, Suite Office",
+            },
+            softSkillsText: "Travail d'équipe et partage de solutions techniques · Résolution de problèmes dans des contextes pratiques · Organisation et gestion autonome des tâches · Précision dans le développement et la vérification des logiciels · Communication claire · Gestion du stress et orientation client",
+            languageSkills: { nativeLabel: "Langues maternelles :", nativeValue: "Italien, Macédonien", headers: ["Compréhension orale","Compréhension écrite","Expression orale","Interaction orale","Expression écrite"], englishLabel: "Anglais", englishLevels: ["B2","B2","B1","B1","B1"] },
+            certifications: [
+              { date: "12/2021 · Cisco Networking Academy", title: "CCNA R&S : Introduction to Networks", desc: "Fondamentaux des réseaux : architectures réseau, protocoles, adressage IP, modèles OSI et TCP/IP, configuration de base des équipements et principes de cybersécurité." },
+            ],
+            consentText: "J'autorise le traitement de mes données personnelles figurant dans ce CV conformément au décret législatif italien n° 196 du 30 juin 2003 et à l'article 13 du règlement UE 2016/679 (RGPD).",
+          },
           tagline: "Diplômé en Informatique • Développeur Mobile • Full Stack",
           aboutTitle: "À propos de moi",
           aboutP1: "Je suis diplômé en informatique (L-31) de l'Université de Padoue, avec un grand intérêt pour le développement logiciel et les technologies modernes. Grâce à mon parcours académique et à mon expérience pratique, j'ai développé des compétences concrètes dans le développement d'applications web et mobiles, en travaillant avec des API, des bases de données et des systèmes réels.",
@@ -696,6 +954,72 @@
           navCertifications: "Certificazioni",
           navSkills: "Competenze",
           navContact: "Contatti",
+          cvSectionTitle: "Curriculum",
+          cvSectionSubtitle: "Un'anteprima veloce del mio curriculum completo",
+          cvPreviewCta: "Visualizza CV",
+          cvModalTitle: "Curriculum Vitae",
+          cvDownloadBtn: "Scarica PDF",
+          cv: {
+            role: "Laureato in Informatica (L-31) · Software Developer",
+            meta: { dob: "Data di nascita:", birthplace: "Luogo di nascita:", nationality: "Nazionalità:", phone: "Telefono:", email: "E-mail:", address: "Indirizzo:" },
+            nationalityValue: "Italiana, Macedone",
+            birthplaceValue: "Bassano del Grappa, Italia",
+            addressValue: "Via Tiziano, 2/3, 31020 San Zenone degli Ezzelini (TV), Italia",
+            sectionTitles: { presentation: "Presentazione", experience: "Esperienza Lavorativa", education: "Istruzione e Formazione", projects: "Progetti", digitalSkills: "Competenze Digitali", softSkills: "Competenze Trasversali", languageSkills: "Competenze Linguistiche", certifications: "Certificazioni" },
+            presentationText: "Laureato in Informatica (L-31) presso l'Università degli Studi di Padova, con esperienza pratica nello sviluppo web e mobile. Durante il tirocinio full-stack ho realizzato il prototipo di un sistema di biglietteria fiscale conforme alla normativa AdE/SIAE (PHP/Laravel, Filament, Livewire, Stripe), oggetto della mia tesi di laurea. In precedenza ho sviluppato un'applicazione iOS con integrazione di API aziendali e scansione QR code. Mi interessano la progettazione di software pulito e affidabile, il lavoro in team e l'apprendimento continuo di nuove tecnologie.",
+            jobs: [
+              { date: "09/2026 – 11/2026 · Tirocinio curriculare", title: "Full-Stack Developer Intern", company: "Spazio Dev S.r.l.", desc: "Prototipo di un sistema di biglietteria fiscale conforme alla normativa AdE/SIAE, integrato come modulo nel CRM aziendale RelAi.", bullets: [
+                "Analisi dei requisiti normativi e traduzione in regole applicative verificabili",
+                "Backend in PHP/Laravel: emissione e annullamento dei titoli, sigillo fiscale, log delle transazioni con catena di hash, idempotenza e locking ottimistico",
+                "Pannello di back-office con Filament per organizzatori, luoghi, eventi, prezzi e ordini",
+                "Storefront white-label con Livewire: autenticazione OTP, pagamenti Stripe, biglietti con QR code",
+              ]},
+              { date: "09/2023 – 07/2026 · Treviso, Italia", title: "Cameriere", company: "Agriturismo", desc: "", bullets: [
+                "Servizio ai tavoli e cura del cliente nei turni più intensi, anche durante eventi e gruppi numerosi",
+                "Lavoro di squadra con cucina e sala sotto pressione, svolto in parallelo agli studi universitari",
+              ]},
+              { date: "05/2022 – 09/2022 · Onè di Fonte (TV), Italia · Stage curriculare", title: "iOS Developer Intern", company: "Spazio3D - Brain Software S.r.l.", desc: "", bullets: [
+                "Sviluppo e adattamento di un'applicazione mobile da Android a iOS (Swift, SwiftUI, Alamofire)",
+                "Integrazione di API aziendali per l'accesso ai dati",
+                "Interazione con database per la gestione delle informazioni di produzione",
+                "Implementazione della scansione QR code per il recupero dei dati",
+                "Testing e debugging, in collaborazione con il team di sviluppo",
+              ]},
+            ],
+            education: [
+              { date: "10/2023 – 2026 · Padova, Italia", title: "Laurea Triennale in Informatica (L-31)", institution: "Università degli Studi di Padova", thesisLabel: "Tesi:", thesisText: "piattaforma di biglietteria automatizzata conforme alla normativa AdE/SIAE (Laravel, Filament), sviluppata durante il tirocinio presso Spazio Dev.", bullets: [
+                "Programmazione e paradigmi di sviluppo software (C, C++, HTML, JavaScript, CSS)",
+                "Algoritmi e strutture dati · Basi di dati e sistemi informativi (algebra relazionale, SQL)",
+                "Sistemi operativi e reti di calcolatori · Cybersecurity · Ingegneria del software",
+                "Matematica discreta, algebra e probabilità",
+              ], level: "Livello EQF 6 · 180 CFU" },
+              { date: "09/2018 – 06/2023 · Castelfranco Veneto (TV), Italia", title: "Diploma di Istituto Tecnico Tecnologico – Informatica e Telecomunicazioni", institution: "ITT “E. Barsanti”", bullets: [
+                "Programmazione (C#, Swift, HTML) · Sistemi e reti · Elettronica e telecomunicazioni",
+                "Gestione e progettazione di sistemi informatici · Laboratorio e project work",
+              ], level: "Livello EQF 4" },
+            ],
+            projects: [
+              { title: "Piattaforma di biglietteria automatizzata", desc: "Prototipo di biglietteria e box office per la tesi, conforme AdE/SIAE, con pannello admin Filament.", tags: ["PHP","Laravel","Filament","Blade"] },
+              { title: "MVP verifica conformità EN 18031", desc: "Progetto ufficiale Coderius (Ingegneria del Software): verifica automatizzata della conformità EN 18031.", tags: ["React","TypeScript","Python","Flask","Docker"] },
+              { title: "VitalPath – Prenotazione visite mediche", desc: "Progetto universitario di gruppo: piattaforma web con ruoli utente/amministratore.", tags: ["PHP","JavaScript","MariaDB","Docker"] },
+              { title: "Gestione spedizioni – C & PostgreSQL", desc: "Applicazione in C per la gestione di dati di spedizione con accesso diretto a PostgreSQL.", tags: ["C","SQL","PostgreSQL"] },
+              { title: "Monitoraggio ambientale con AWS DynamoDB", desc: "Applicazione C# per il monitoraggio di dati ambientali su database NoSQL.", tags: ["C#",".NET","AWS SDK","DynamoDB"] },
+              { title: "Gestione metropolitana di Roma", desc: "Web app per la gestione della rete metro.", tags: ["PHP","MySQL","HTML/CSS"] },
+            ],
+            digital: {
+              labels: { languages: "Linguaggi", frameworks: "Framework", database: "Database", tools: "Strumenti" },
+              languages: "C, C++, C#, JavaScript, TypeScript, PHP, Python, Swift, HTML, CSS, SQL",
+              frameworks: "Laravel, Filament, Livewire, React, Flask, .NET, SwiftUI",
+              database: "MySQL, MariaDB, PostgreSQL, MongoDB, Cassandra, AWS DynamoDB",
+              tools: "Git, GitHub, Docker, AWS, Stripe, VS Code, Visual Studio, Xcode, Android Studio, Pacchetto Office",
+            },
+            softSkillsText: "Lavoro in team e condivisione di soluzioni tecniche · Problem solving in contesti pratici · Organizzazione e gestione autonoma delle attività · Precisione nello sviluppo e nella verifica del software · Comunicazione chiara · Gestione dello stress e orientamento al cliente",
+            languageSkills: { nativeLabel: "Lingue madri:", nativeValue: "Italiano, Macedone", headers: ["Ascolto","Lettura","Produzione orale","Interazione orale","Scrittura"], englishLabel: "Inglese", englishLevels: ["B2","B2","B1","B1","B1"] },
+            certifications: [
+              { date: "12/2021 · Cisco Networking Academy", title: "CCNA R&S: Introduction to Networks", desc: "Fondamenti delle reti: architetture di rete, protocolli, indirizzamento IP, modelli OSI e TCP/IP, configurazione base dei dispositivi e principi di cybersecurity." },
+            ],
+            consentText: "Autorizzo il trattamento dei miei dati personali presenti nel CV ai sensi del D. Lgs. 30 giugno 2003 n. 196 e dell'art. 13 del Regolamento UE 2016/679 (GDPR).",
+          },
           tagline: "Laureato in Informatica • Sviluppatore Mobile • Full Stack",
           aboutTitle: "Chi sono",
           aboutP1: "Sono laureato in Informatica (L-31) presso l'Università degli Studi di Padova, con un forte interesse per lo sviluppo software e le tecnologie moderne. Attraverso il mio percorso accademico e l'esperienza pratica, ho sviluppato competenze concrete nello sviluppo di applicazioni web e mobile, lavorando con API, database e sistemi reali.",
@@ -760,6 +1084,13 @@
         setText("cert-title", t.certTitle);
         setText("cert-subtitle", t.certSubtitle);
         setText("cert-desc-2", t.certDesc2);
+
+        setText("cv-title", t.cvSectionTitle);
+        setText("cv-subtitle", t.cvSectionSubtitle);
+        setText("cv-preview-cta", t.cvPreviewCta);
+        setText("cv-modal-title", t.cvModalTitle);
+        setText("cv-download-text", t.cvDownloadBtn);
+        renderCVContent(lang);
 
         setText("skills-title", t.skillsTitle);
         setText("skills-subtitle", t.skillsSubtitle);
@@ -835,6 +1166,200 @@
       window.addEventListener("load", updateSkillLabels);
       window.addEventListener("scroll", updateSkillLabels);
       window.addEventListener("resize", updateSkillLabels);
+    </script>
+
+    <script>
+      let cvCurrentPage = 1;
+
+      function openCVModal() {
+        document.getElementById("cvModalOverlay").classList.add("active");
+        document.body.style.overflow = "hidden";
+        updateCVBookHeight();
+      }
+
+      function closeCVModal() {
+        document.getElementById("cvModalOverlay").classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      function handleCVOverlayClick(event) {
+        if (event.target.id === "cvModalOverlay") closeCVModal();
+      }
+
+      function cvFlip(direction) {
+        const next = cvCurrentPage + direction;
+        if (next < 1 || next > 2) return;
+
+        cvCurrentPage = next;
+        document.getElementById("cvBook").classList.toggle("flipped", cvCurrentPage === 2);
+        document.querySelector(".cv-book-wrapper").scrollTop = 0;
+        updateCVControls();
+        updateCVBookHeight();
+      }
+
+      function updateCVControls() {
+        document.getElementById("cvPrevBtn").disabled = cvCurrentPage === 1;
+        document.getElementById("cvNextBtn").disabled = cvCurrentPage === 2;
+        document.getElementById("cvPageIndicator").textContent = `${cvCurrentPage} / 2`;
+      }
+
+      function updateCVBookHeight() {
+        const activePage = document.querySelector(
+          cvCurrentPage === 1 ? ".cv-page-1 .cv-doc" : ".cv-page-2 .cv-doc",
+        );
+        const book = document.getElementById("cvBook");
+        if (activePage && book) book.style.height = activePage.offsetHeight + "px";
+      }
+
+      document.addEventListener("keydown", (event) => {
+        const overlay = document.getElementById("cvModalOverlay");
+        if (!overlay.classList.contains("active")) return;
+
+        if (event.key === "Escape") closeCVModal();
+        if (event.key === "ArrowRight") cvFlip(1);
+        if (event.key === "ArrowLeft") cvFlip(-1);
+      });
+
+      window.addEventListener("resize", updateCVBookHeight);
+      updateCVControls();
+    </script>
+
+    <script>
+      function cvEsc(str) {
+        return String(str).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+      }
+
+      function cvJob(job) {
+        return `
+          <div class="cv-job">
+            <p class="cv-job-date">${cvEsc(job.date)}</p>
+            <p class="cv-job-title">${cvEsc(job.title)} – ${cvEsc(job.company)}</p>
+            ${job.desc ? `<p class="cv-job-desc">${cvEsc(job.desc)}</p>` : ""}
+            <ul class="cv-bullets">${job.bullets.map((b) => `<li>${cvEsc(b)}</li>`).join("")}</ul>
+          </div>`;
+      }
+
+      function cvEdu(edu) {
+        return `
+          <div class="cv-job">
+            <p class="cv-job-date">${cvEsc(edu.date)}</p>
+            <p class="cv-job-title">${cvEsc(edu.title)} – ${cvEsc(edu.institution)}</p>
+            ${edu.thesisText ? `<p class="cv-job-desc"><strong>${cvEsc(edu.thesisLabel)}</strong> ${cvEsc(edu.thesisText)}</p>` : ""}
+            <ul class="cv-bullets">${edu.bullets.map((b) => `<li>${cvEsc(b)}</li>`).join("")}</ul>
+            <p class="cv-level">${cvEsc(edu.level)}</p>
+          </div>`;
+      }
+
+      function renderCVPage1(cv) {
+        return `
+          <div class="cv-doc-header">
+            <img src="img/profile.jpg" class="cv-doc-photo" alt="Edis Hodja" />
+            <div class="cv-doc-header-text">
+              <h3 class="cv-doc-name">Edis Hodja</h3>
+              <p class="cv-doc-role">${cvEsc(cv.role)}</p>
+              <div class="cv-doc-meta">
+                <span><strong>${cvEsc(cv.meta.dob)}</strong> 05/03/2004</span>
+                <span><strong>${cvEsc(cv.meta.birthplace)}</strong> ${cvEsc(cv.birthplaceValue)}</span>
+                <span><strong>${cvEsc(cv.meta.nationality)}</strong> ${cvEsc(cv.nationalityValue)}</span>
+                <span><strong>${cvEsc(cv.meta.phone)}</strong> +39 320 294 7271</span>
+                <span><strong>${cvEsc(cv.meta.email)}</strong> edishodja@icloud.com</span>
+                <span><strong>LinkedIn:</strong> linkedin.com/in/edis-hodja-991496304</span>
+                <span><strong>Portfolio:</strong> leddosja.github.io</span>
+                <span><strong>${cvEsc(cv.meta.address)}</strong> ${cvEsc(cv.addressValue)}</span>
+              </div>
+            </div>
+          </div>
+
+          <section class="cv-doc-section">
+            <h4 class="cv-doc-section-title">${cvEsc(cv.sectionTitles.presentation)}</h4>
+            <p>${cvEsc(cv.presentationText)}</p>
+          </section>
+
+          <section class="cv-doc-section">
+            <h4 class="cv-doc-section-title">${cvEsc(cv.sectionTitles.experience)}</h4>
+            ${cv.jobs.map(cvJob).join("")}
+          </section>
+
+          <section class="cv-doc-section">
+            <h4 class="cv-doc-section-title">${cvEsc(cv.sectionTitles.education)}</h4>
+            ${cvEdu(cv.education[0])}
+          </section>`;
+      }
+
+      function renderCVPage2(cv) {
+        return `
+          <section class="cv-doc-section cv-doc-section-continued">
+            ${cvEdu(cv.education[1])}
+          </section>
+
+          <section class="cv-doc-section">
+            <h4 class="cv-doc-section-title">${cvEsc(cv.sectionTitles.projects)}</h4>
+            <div class="cv-projects-grid">
+              ${cv.projects
+                .map(
+                  (p) => `
+                <div class="cv-project-mini">
+                  <p class="cv-project-mini-title">${cvEsc(p.title)}</p>
+                  <p class="cv-project-mini-desc">${cvEsc(p.desc)}</p>
+                  <p class="cv-project-mini-tags">${p.tags.map(cvEsc).join(" · ")}</p>
+                </div>`,
+                )
+                .join("")}
+            </div>
+          </section>
+
+          <section class="cv-doc-section">
+            <h4 class="cv-doc-section-title">${cvEsc(cv.sectionTitles.digitalSkills)}</h4>
+            <p><strong>${cvEsc(cv.digital.labels.languages)}:</strong> ${cvEsc(cv.digital.languages)}</p>
+            <p><strong>${cvEsc(cv.digital.labels.frameworks)}:</strong> ${cvEsc(cv.digital.frameworks)}</p>
+            <p><strong>${cvEsc(cv.digital.labels.database)}:</strong> ${cvEsc(cv.digital.database)}</p>
+            <p><strong>${cvEsc(cv.digital.labels.tools)}:</strong> ${cvEsc(cv.digital.tools)}</p>
+          </section>
+
+          <section class="cv-doc-section">
+            <h4 class="cv-doc-section-title">${cvEsc(cv.sectionTitles.softSkills)}</h4>
+            <p>${cvEsc(cv.softSkillsText)}</p>
+          </section>
+
+          <section class="cv-doc-section">
+            <h4 class="cv-doc-section-title">${cvEsc(cv.sectionTitles.languageSkills)}</h4>
+            <p><strong>${cvEsc(cv.languageSkills.nativeLabel)}</strong> ${cvEsc(cv.languageSkills.nativeValue)}</p>
+            <table class="cv-lang-table">
+              <thead>
+                <tr><th></th>${cv.languageSkills.headers.map((h) => `<th>${cvEsc(h)}</th>`).join("")}</tr>
+              </thead>
+              <tbody>
+                <tr><td>${cvEsc(cv.languageSkills.englishLabel)}</td>${cv.languageSkills.englishLevels.map((l) => `<td>${cvEsc(l)}</td>`).join("")}</tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="cv-doc-section">
+            <h4 class="cv-doc-section-title">${cvEsc(cv.sectionTitles.certifications)}</h4>
+            ${cv.certifications
+              .map(
+                (c) => `
+              <p class="cv-job-date">${cvEsc(c.date)}</p>
+              <p class="cv-job-title">${cvEsc(c.title)}</p>
+              <p class="cv-job-desc">${cvEsc(c.desc)}</p>`,
+              )
+              .join("")}
+          </section>
+
+          <p class="cv-consent">${cvEsc(cv.consentText)}</p>`;
+      }
+
+      function renderCVContent(lang) {
+        const t = translations[lang] || translations.en;
+        const cv = t.cv;
+        if (!cv) return;
+
+        document.getElementById("cv-page-1-content").innerHTML = renderCVPage1(cv);
+        document.getElementById("cv-page-2-content").innerHTML = renderCVPage2(cv);
+        updateCVBookHeight();
+      }
+
+      renderCVContent("en");
     </script>
   </body>
 </html>
